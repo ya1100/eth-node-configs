@@ -2,6 +2,7 @@
 
 # Path to your local Geth repository
 GETH_REPO="/Users/yanniquendingwan/Ethereum/go-ethereum"
+CONFIG_PATH="/Users/yanniquendingwan/Ethereum/eth-node-configs/geth"
 
 # Function to pull latest changes and build Geth
 update_and_build() {
@@ -19,7 +20,7 @@ update_and_build() {
 # Start Geth
 start_geth() {
   NETWORK=$1
-  CONFIG_FILE=$2
+  CONFIG_FILE="$CONFIG_PATH/$2"
 
   if [[ "$NETWORK" != "mainnet" && "$NETWORK" != "sepolia" ]]; then
     echo "Error: Invalid network. Use 'mainnet' or 'sepolia'."
@@ -32,7 +33,14 @@ start_geth() {
   fi
 
   echo "Starting Geth with network: $NETWORK and config file: $CONFIG_FILE"
-  build/bin/geth --$NETWORK --config "$CONFIG_FILE"
+  build/bin/geth --$NETWORK \
+    --verbosity 3 \
+    --authrpc.addr localhost \
+    --authrpc.port 8551 \
+    --authrpc.vhosts localhost \
+    --authrpc.jwtsecret /Users/yanniquendingwan/Ethereum/secrets/jwt.hex \
+    --config "$CONFIG_FILE"
+    # --config "$CONFIG_FILE" > $CONFIG_PATH/log_geth.log 2>&1
 }
 
 # Main script execution

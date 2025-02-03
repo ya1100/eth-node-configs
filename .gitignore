@@ -1,0 +1,26 @@
+# Ignore node logs
+*.log
+logs/
+
+# Ignore temporary files
+*.tmp
+*.swp
+*.swo
+
+
+# Ignore build artifacts
+/build/
+/bin/
+
+# Ignore environment configuration files
+.env
+.env.*
+
+# Ignore backup files
+*~
+
+# Ignore compiled scripts
+*.out
+
+# Ignore Git conflict files
+*.orig

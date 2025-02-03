@@ -66,7 +66,7 @@ MaxPrice = 500000000000      # Max gas price for estimation
 IgnorePrice = 2              # Ignore transactions below this price
 
 [Node]
-DataDir = "/Users/yanniquendingwan/Library/Ethereum/mainnet" # Directory for blockchain data
+DataDir = "/Users/yanniquendingwan/Ethereum/data/geth/mainnet" # Directory for blockchain data
 IPCPath = "geth.ipc"                                 # IPC endpoint for inter-process communication
 HTTPHost = ""                                        # HTTP RPC server address
 HTTPPort = 8545                                      # HTTP RPC port

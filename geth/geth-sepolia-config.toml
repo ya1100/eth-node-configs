@@ -55,7 +55,7 @@ MaxPrice = 1000000000000              # Changed from 500000000000 -> 10000000000
 IgnorePrice = 5                       # Changed from 2 -> 5 **(Ignore low-fee transactions)**
 
 [Node]
-DataDir = "/Users/yanniquendingwan/Library/Ethereum/sepolia"
+DataDir = "/Users/yanniquendingwan/Ethereum/data/geth/sepolia"
 IPCPath = "geth.ipc"
 HTTPHost = "0.0.0.0"                   # Changed from "" -> "0.0.0.0" **(Allow external connections for monitoring tools)**
 HTTPPort = 8545
