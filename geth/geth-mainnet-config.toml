@@ -1,0 +1,116 @@
+# Geth Mainnet Configuration with Comments
+
+# Note: This config doesn't contain the genesis block.
+
+[Eth]
+# Network identifier (1 = Ethereum Mainnet)
+NetworkId = 1
+
+# Synchronization mode: 'snap' for fast syncing using snapshots
+SyncMode = "snap"
+
+# URLs for peer discovery in the Ethereum network
+EthDiscoveryURLs = ["enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.mainnet.ethdisco.net"]
+SnapDiscoveryURLs = ["enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.mainnet.ethdisco.net"]
+
+# Database and State Management
+NoPruning = false            # Enables pruning to save disk space
+NoPrefetch = false           # Enables state prefetching for performance
+TxLookupLimit = 2350000      # Limits number of transactions to lookup
+TransactionHistory = 2350000 # Stores transaction history
+StateHistory = 90000         # Number of recent states to keep
+DatabaseCache = 512          # Cache size in MB for database operations
+DatabaseFreezer = ""         # Path for storing older blocks
+TrieCleanCache = 154         # Cache for clean trie nodes
+TrieDirtyCache = 256         # Cache for dirty trie nodes
+TrieTimeout = 3600000000000  # Timeout for trie nodes in nanoseconds
+SnapshotCache = 102          # Cache size for snapshot data
+Preimages = false            # Whether to store preimages (used for debugging)
+FilterLogCacheSize = 32      # Cache size for filter logs
+EnablePreimageRecording = false # Enable recording of preimages
+VMTrace = ""                 # Path to store VM trace files
+VMTraceJsonConfig = ""       # JSON config for VM tracing
+RPCGasCap = 50000000         # Max gas allowed per RPC call
+RPCEVMTimeout = 5000000000   # Timeout for EVM execution via RPC
+RPCTxFeeCap = 1.0            # Max transaction fee allowed via RPC
+
+[Eth.Miner]
+GasCeil = 30000000           # Max gas limit for mined blocks
+GasPrice = 1000000           # Minimum gas price for transactions
+Recommit = 2000000000        # Interval for miner to recommit work
+
+[Eth.TxPool]
+Locals = []                  # List of accounts treated as local (no replacement)
+NoLocals = false             # Disable local transaction priority
+Journal = "transactions.rlp" # File for persisting transaction pool
+Rejournal = 3600000000000    # Interval for re-journaling transactions
+PriceLimit = 1               # Minimum gas price for transactions
+PriceBump = 10               # Price bump percentage to replace transactions
+AccountSlots = 16            # Max pending transactions per account
+GlobalSlots = 5120           # Max global pending transactions
+AccountQueue = 64            # Max queued transactions per account
+GlobalQueue = 1024           # Max global queued transactions
+Lifetime = 10800000000000    # Lifetime of transactions in the pool
+
+[Eth.BlobPool]
+Datadir = "blobpool"         # Directory to store blob data
+Datacap = 2684354560         # Data cap for blob storage (in bytes)
+PriceBump = 100              # Price bump for blob transactions
+
+[Eth.GPO]
+Blocks = 20                  # Number of blocks to consider for gas price estimation
+Percentile = 60              # Percentile of gas price to use for estimation
+MaxHeaderHistory = 1024      # Max number of headers to keep in history
+MaxBlockHistory = 1024       # Max number of blocks to keep in history
+MaxPrice = 500000000000      # Max gas price for estimation
+IgnorePrice = 2              # Ignore transactions below this price
+
+[Node]
+DataDir = "/Users/yanniquendingwan/Library/Ethereum/mainnet" # Directory for blockchain data
+IPCPath = "geth.ipc"                                 # IPC endpoint for inter-process communication
+HTTPHost = ""                                        # HTTP RPC server address
+HTTPPort = 8545                                      # HTTP RPC port
+HTTPVirtualHosts = ["localhost"]                    # Allowed virtual hosts for HTTP requests
+HTTPModules = ["net", "web3", "eth"]                # Enabled RPC modules
+AuthAddr = "localhost"                              # Address for authentication API
+AuthPort = 8551                                      # Port for authentication API
+AuthVirtualHosts = ["localhost"]                    # Allowed hosts for authentication API
+WSHost = ""                                         # WebSocket RPC server address
+WSPort = 8546                                        # WebSocket RPC port
+WSModules = ["net", "web3", "eth"]                  # Enabled WebSocket modules
+GraphQLVirtualHosts = ["localhost"]                # Allowed hosts for GraphQL queries
+BatchRequestLimit = 1000                             # Max batch size for requests
+BatchResponseMaxSize = 25000000                      # Max size for batch responses
+
+[Node.P2P]
+MaxPeers = 50                                       # Maximum number of P2P peers
+NoDiscovery = false                                 # Enables automatic peer discovery
+DiscoveryV4 = true                                  # Enables discovery protocol v4
+DiscoveryV5 = true                                  # Enables discovery protocol v5
+BootstrapNodes = [                                  # Initial bootstrap nodes for discovery
+  "enode://d860a01f9722d78051619d1e2351aba3f43f943f6f00718d1b9baa4101932a1f5011f16bb2b1bb35db20d6fe28fa0bf09636d26a87d31de9ec6203eeedb1f666@18.138.108.67:30303"
+]
+StaticNodes = []                                   # List of static nodes to always connect to
+TrustedNodes = []                                  # List of trusted nodes
+ListenAddr = ":30303"                              # Address for P2P connections
+DiscAddr = ""                                      # Discovery address
+NAT = "any"                                        # NAT handling strategy
+EnableMsgEvents = false                            # Enable P2P message events
+
+[Node.HTTPTimeouts]
+ReadTimeout = 30000000000                          # Timeout for HTTP read operations
+ReadHeaderTimeout = 30000000000                    # Timeout for reading HTTP headers
+WriteTimeout = 30000000000                         # Timeout for HTTP write operations
+IdleTimeout = 120000000000                         # Idle timeout for HTTP connections
+
+[Metrics]
+HTTP = "127.0.0.1"                                 # Metrics HTTP server bind address
+Port = 6060                                        # Metrics server port
+InfluxDBEndpoint = "http://localhost:8086"        # InfluxDB endpoint for metrics
+InfluxDBDatabase = "geth"                          # InfluxDB database name
+InfluxDBUsername = "test"                          # InfluxDB username
+InfluxDBPassword = "test"                          # InfluxDB password
+InfluxDBTags = "host=localhost"                   # Tags for InfluxDB metrics
+InfluxDBToken = "test"                             # Token for InfluxDB authentication
+InfluxDBBucket = "geth"                            # InfluxDB bucket
+InfluxDBOrganization = "geth"                      # InfluxDB organization
